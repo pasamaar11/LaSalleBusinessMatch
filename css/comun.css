@@ -1,0 +1,324 @@
+/* ==========================================================
+   COMUN.CSS - ESTILOS COMPARTIDOS POR LAS PAGINAS INTERNAS
+   Lo usan concursos.html, stands.html y centros.html.
+   Indice: 1 Variables - 2 Base - 3 Fondo de estrellas
+           4 Estrella de inicio - 5 Estructura - 6 Cabecera
+           7 Pie - 8 Menos movimiento
+   ========================================================== */
+
+
+/* ---------- 1. VARIABLES (colores solo aqui) ---------- */
+:root {
+    --azul: #7FA6FF;
+    --lila: #C4B5FD;
+    --menta: #A7F3D0;
+    --amarillo: #FDE047;
+    --estrella: #FFC20E;
+    --brillo: #FFE08A;
+    --fondo: #060A18;
+    --panel: #0E1631;
+    --texto: #E8ECFF;
+    --apagado: #8E9AC4;
+    --suave: #B9C3E6;
+    --tinta: #1A1400;
+    --borde: rgba(127, 166, 255, 0.22);
+    --sombra: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+
+/* ---------- 2. BASE ---------- */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    overflow-x: hidden;
+    color: var(--texto);
+    background-color: var(--fondo);
+    background-image: radial-gradient(ellipse at 50% 20%, #101B3F 0%, var(--fondo) 65%);
+    background-attachment: fixed;
+    font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    color: var(--texto);
+    font-family: "Fredoka", "Segoe UI", sans-serif;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--estrella);
+    outline-offset: 3px;
+}
+
+
+/* ---------- 3. FONDO DE ESTRELLAS (las crea js/fondo-estrellas.js) ---------- */
+.fondo {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.astro {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--t);
+    height: var(--t);
+    border-radius: 50%;
+    background: #fff;
+    animation-duration: var(--d);
+    animation-delay: var(--r);
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+}
+
+.astro.calida {
+    background: var(--brillo);
+}
+
+.astro.titila {
+    animation-name: titilar;
+    animation-direction: alternate;
+}
+
+.astro.crece {
+    animation-name: crecer;
+}
+
+.astro.deriva {
+    animation-name: derivar;
+    animation-direction: alternate;
+}
+
+@keyframes titilar {
+    from { opacity: 0.15; }
+    to { opacity: 1; }
+}
+
+@keyframes crecer {
+    0%, 100% { transform: scale(1); opacity: 0.55; }
+    50% { transform: scale(3); opacity: 1; }
+}
+
+@keyframes derivar {
+    from { transform: translate(0, 0); }
+    to { transform: translate(46px, -34px); }
+}
+
+
+/* ---------- 4. ESTRELLA DE INICIO (arriba a la izquierda) ---------- */
+.estrella-inicio {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 100;
+    display: grid;
+    width: 52px;
+    height: 52px;
+    place-items: center;
+    border: 1px solid var(--borde);
+    border-radius: 50%;
+    background: var(--panel);
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.estrella-inicio svg {
+    width: 30px;
+    height: 30px;
+    overflow: visible;
+}
+
+.estrella-inicio polygon {
+    fill: none;
+    stroke: var(--estrella);
+    stroke-width: 40;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 3px rgba(255, 194, 14, 0.5));
+}
+
+.estrella-inicio:hover {
+    box-shadow: 0 0 22px rgba(255, 194, 14, 0.6);
+    transform: scale(1.08);
+}
+
+
+/* ---------- 5. ESTRUCTURA: contenedor y rejillas ---------- */
+.contenedor {
+    width: min(1120px, 92%);
+    margin: 0 auto;
+}
+
+.seccion {
+    padding: 80px 0;
+}
+
+.rejilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 22px;
+}
+
+.rejilla-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.eyebrow {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 6px 15px;
+    border: 1px solid rgba(255, 194, 14, 0.35);
+    border-radius: 50px;
+    color: var(--estrella);
+    background: rgba(255, 194, 14, 0.12);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+.encabezado {
+    max-width: 720px;
+    margin: 0 auto 44px;
+    text-align: center;
+}
+
+.encabezado h2 {
+    margin-bottom: 12px;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+}
+
+.encabezado p {
+    margin: 0;
+    color: var(--apagado);
+    font-size: 1.05rem;
+}
+
+
+/* ---------- 6. CABECERA DE PAGINA INTERNA ---------- */
+.cabecera {
+    padding: 96px 0 40px;
+    text-align: center;
+}
+
+.cabecera h1 {
+    margin: 8px 0 16px;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    line-height: 1.05;
+}
+
+.cabecera h1 span {
+    color: var(--estrella);
+}
+
+.cabecera p {
+    max-width: 620px;
+    margin: 0 auto;
+    color: var(--suave);
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+
+/* ---------- 6b. SESION (arriba a la derecha) Y AVISOS ---------- */
+.sesion {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    border: 1px solid var(--borde);
+    border-radius: 50px;
+    color: var(--texto);
+    background: var(--panel);
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: border-color 0.25s ease;
+}
+
+a.sesion:hover {
+    border-color: var(--estrella);
+}
+
+.sesion small {
+    color: var(--apagado);
+}
+
+.sesion a {
+    color: var(--estrella);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.aviso {
+    position: fixed;
+    top: 80px;
+    left: 50%;
+    z-index: 120;
+    max-width: min(520px, 90%);
+    padding: 14px 20px;
+    border: 1px solid #1F6F55;
+    border-radius: 14px;
+    color: var(--menta);
+    background: #0C2620;
+    box-shadow: var(--sombra);
+    transform: translateX(-50%);
+    animation: desvanecer 7s forwards;
+}
+
+.aviso-error {
+    border-color: #7A2E2E;
+    color: #FFB4AB;
+    background: #2A1215;
+}
+
+@keyframes desvanecer {
+    0%, 85% { opacity: 1; }
+    100% { opacity: 0; visibility: hidden; }
+}
+
+
+/* ---------- 7. PIE ---------- */
+.pie {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.2rem 1.5rem;
+    border-top: 1px solid var(--borde);
+    color: var(--apagado);
+    font-size: 0.8rem;
+}
+
+
+/* ---------- 8. MENOS MOVIMIENTO Y MOVIL ---------- */
+@media (max-width: 760px) {
+    .rejilla-2 {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .astro {
+        animation: none;
+    }
+}

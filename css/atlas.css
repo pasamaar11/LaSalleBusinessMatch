@@ -1,0 +1,17 @@
+[hidden],.centro[hidden]:target {display:none!important}
+.vistas-mapa {display:inline-flex;gap:.3rem;border:1px solid var(--borde);padding:.3rem;border-radius:2rem;margin:.5rem 0 1rem;background:#111b34}
+.vistas-mapa button,.selector-mapa select {font:inherit;color:var(--texto);background:#15213b;border:0;border-radius:1.5rem;padding:.65rem 1rem}
+.vistas-mapa [aria-pressed=true] {background:var(--estrella);color:#16131a}
+.selector-mapa {display:grid;gap:.6rem;max-width:28rem;margin-bottom:1rem}
+.atlas-fichas {display:grid;grid-template-columns:minmax(0,1.8fr) minmax(15rem,1fr);align-items:center;gap:1.2rem}
+.atlas-fichas:has(.atlas[hidden]) {display:block}
+.atlas-fichas .rejilla {grid-template-columns:1fr;margin:0}
+.atlas {border:1px solid #33476b;border-radius:1rem;background:radial-gradient(at 45% 45%,#1d314e,#0c172d);padding:.6rem;min-width:0}
+.atlas small {display:block;text-align:right;font-size:.73rem;color:#bac8df}
+.mapa-politico {position:relative}
+.mapa-politico img {display:block;width:100%;height:auto}
+.pin {position:absolute;transform:translate(-50%,-100%);border:0;background:transparent;width:24px;height:26px;display:grid;place-items:end center;padding:0}
+.pin span {width:13px;height:13px;border:2px solid #182238;background:#ffd461;border-radius:50% 50% 0 50%;transform:translateY(-3px) rotate(45deg);box-shadow:0 0 0 1px #ffda7c}
+.pin:hover,.pin:focus-visible,.pin[aria-pressed=true] {z-index:2}
+.pin[aria-pressed=true] span {background:white;box-shadow:0 0 0 3px #be871e,0 0 16px #ffe192}
+@media(max-width:720px){.atlas-fichas {grid-template-columns:1fr}.pin{width:20px;height:22px}.atlas-fichas .centro {scroll-margin-top:5rem}}

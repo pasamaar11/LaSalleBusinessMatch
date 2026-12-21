@@ -1,0 +1,334 @@
+/* ==========================================================
+   STANDS - ESTILOS PROPIOS DE LA PAGINA
+   Colores, fondo, estrella de inicio y rejillas: css/comun.css
+   Indice: 1 Colores por zona - 2 Plano - 3 Filtro - 4 Fichas - 5 Movil
+   ========================================================== */
+
+
+/* ---------- 1. COLOR DE CADA ZONA (--c lo leen plano y fichas) ---------- */
+.zona-azul,
+.stand-azul {
+    --c: var(--azul);
+}
+
+.zona-lila,
+.stand-lila {
+    --c: var(--lila);
+}
+
+.zona-menta,
+.stand-menta {
+    --c: var(--menta);
+}
+
+.zona-amarillo,
+.stand-amarillo {
+    --c: var(--amarillo);
+}
+
+
+/* ---------- 2. PLANO DE LA FERIA ---------- */
+.plano {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    padding: 28px;
+    border: 1px dashed var(--borde);
+    border-radius: 26px;
+    background: rgba(14, 22, 49, 0.55);
+}
+
+.zona {
+    padding: 22px;
+    border: 1px solid var(--borde);
+    border-top: 4px solid var(--c);
+    border-radius: 18px;
+    background: var(--panel);
+}
+
+.zona h3 {
+    font-size: 1.25rem;
+}
+
+.zona small {
+    color: var(--apagado);
+}
+
+.puestos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.puesto {
+    padding: 14px 6px;
+    border: 1px solid var(--c);
+    border-radius: 10px;
+    color: var(--c);
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.puesto:hover {
+    color: var(--tinta);
+    background: var(--c);
+    transform: translateY(-3px);
+}
+
+.recepcion {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    padding: 12px;
+    border: 2px solid var(--estrella);
+    border-radius: 50px;
+    color: var(--estrella);
+    background: var(--fondo);
+    font-family: "Fredoka", sans-serif;
+    text-align: center;
+}
+
+.zona:nth-child(n+3) {
+    grid-row: 3;
+}
+
+.entrada {
+    grid-column: 1 / -1;
+    padding: 12px;
+    border-radius: 12px;
+    color: var(--estrella);
+    background: rgba(255, 194, 14, 0.12);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+
+/* ---------- 3. FILTRO CON BOTONES DE RADIO (solo CSS) ---------- */
+.filtros {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 32px;
+}
+
+.filtros input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.filtros label {
+    padding: 8px 18px;
+    border: 1px solid var(--borde);
+    border-radius: 50px;
+    color: var(--suave);
+    background: var(--panel);
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.filtros label:hover {
+    border-color: var(--estrella);
+}
+
+.filtros input:checked + label {
+    border-color: var(--estrella);
+    color: var(--tinta);
+    background: var(--estrella);
+    font-weight: 600;
+}
+
+.filtros input:focus-visible + label {
+    outline: 2px solid var(--brillo);
+    outline-offset: 3px;
+}
+
+
+.listado:has(#f-a:checked) .grupo-stands:not([data-zona="a"]) {
+    display: none;
+}
+
+.listado:has(#f-b:checked) .grupo-stands:not([data-zona="b"]) {
+    display: none;
+}
+
+.listado:has(#f-c:checked) .grupo-stands:not([data-zona="c"]) {
+    display: none;
+}
+
+.listado:has(#f-d:checked) .grupo-stands:not([data-zona="d"]) {
+    display: none;
+}
+
+
+/* ---------- 4. FICHAS DE LOS STANDS ---------- */
+.stand {
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    border: 1px solid var(--borde);
+    border-top: 5px solid var(--c);
+    border-radius: 20px;
+    background: var(--panel);
+    box-shadow: var(--sombra);
+    scroll-margin-top: 90px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stand:hover {
+    transform: translateY(-5px);
+}
+
+.stand:target {
+    display: flex !important;
+    box-shadow: 0 0 0 2px var(--c), 0 0 30px rgba(255, 224, 138, 0.25);
+}
+
+.stand-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.logo {
+    display: grid;
+    width: 52px;
+    height: 52px;
+    place-items: center;
+    border: 1px solid var(--c);
+    border-radius: 14px;
+    color: var(--c);
+    font-family: "Fredoka", sans-serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.numero-stand {
+    padding: 5px 12px;
+    border-radius: 50px;
+    color: var(--tinta);
+    background: var(--c);
+    font-size: 0.8rem;
+    font-weight: 800;
+}
+
+.stand h4 {
+    font-size: 1.3rem;
+}
+
+.stand small {
+    margin: 4px 0 12px;
+    color: var(--apagado);
+}
+
+.stand p {
+    margin: 0 0 16px;
+    color: var(--suave);
+    line-height: 1.6;
+}
+
+.stand dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 14px;
+    margin: 0 0 16px;
+    font-size: 0.88rem;
+}
+
+.stand dt {
+    color: var(--apagado);
+}
+
+.stand dd {
+    margin: 0;
+}
+
+.stand dd a {
+    color: var(--brillo);
+}
+
+.pie-ficha {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.nota-voto {
+    margin: 0 auto 26px;
+    color: var(--suave);
+    text-align: center;
+}
+
+.nota-voto a {
+    color: var(--estrella);
+}
+
+.voto-boton {
+    padding: 8px 16px;
+    border: 0;
+    border-radius: 10px;
+    color: var(--tinta);
+    background: var(--estrella);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.voto-boton:hover {
+    background: var(--brillo);
+    transform: translateY(-2px);
+}
+
+.voto-hecho {
+    padding: 6px 14px;
+    border: 1px solid var(--estrella);
+    border-radius: 10px;
+    color: var(--estrella);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.spot {
+    padding: 4px 12px;
+    border: 1px solid var(--estrella);
+    border-radius: 50px;
+    color: var(--estrella);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+}
+
+
+/* ---------- 5. MOVIL ---------- */
+@media (max-width: 700px) {
+    .plano {
+        grid-template-columns: 1fr;
+        padding: 18px;
+    }
+
+    .recepcion,
+    .zona:nth-child(n+3) {
+        grid-row: auto;
+    }
+}
+
+.grupo-stands {margin-block:clamp(2rem,5vw,4.5rem)}
+.titulo-zona {border-inline-start:5px solid var(--c);padding:.3rem 1rem;margin-bottom:1.4rem}
+.titulo-zona h3 {color:var(--c);font-size:clamp(1.6rem,3vw,2.2rem);margin:0}
+.titulo-zona p {color:var(--suave);margin:.3rem 0 0}
+.grupo-stands .rejilla {gap:clamp(1rem,2vw,1.8rem);grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.stand h4 {margin-top:0}
+
+.grupo-stands .puestos {margin:0 0 1.4rem;grid-template-columns:repeat(auto-fit,minmax(64px,6rem))}

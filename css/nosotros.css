@@ -1,0 +1,77 @@
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main { flex: 1; }
+
+.equipo {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    padding: 24px 0 80px;
+}
+
+.integrante {
+    --acento: var(--azul);
+    padding: 32px 20px;
+    text-align: center;
+    background: var(--panel);
+    border: 1px solid var(--borde);
+    border-radius: 20px;
+    box-shadow: var(--sombra);
+}
+
+.integrante:nth-child(2) { --acento: var(--lila); }
+.integrante:nth-child(3) { --acento: var(--menta); }
+.integrante:nth-child(4) { --acento: #ffafd8; }
+.integrante:nth-child(5) { --acento: var(--amarillo); }
+.integrante:nth-child(6) { --acento: #91eaff; }
+
+.iniciales {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    margin-bottom: 20px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    color: var(--acento);
+    font: 600 1.5rem "Fredoka", sans-serif;
+}
+
+.iniciales::after {
+    content: "✦";
+    position: absolute;
+    top: 0;
+    right: 3px;
+    background: var(--panel);
+    font-size: 1rem;
+}
+
+@media (max-width: 700px) {
+    .equipo { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+}
+@media (max-width: 420px) {
+    .equipo { grid-template-columns: 1fr; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .integrante:hover {
+        border-color: var(--acento);
+        background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--acento) 20%, var(--panel)), var(--panel) 80%);
+        box-shadow: 0 10px 32px color-mix(in srgb, var(--acento) 20%, transparent);
+    }
+    .integrante:hover .iniciales { box-shadow: 0 0 18px color-mix(in srgb, var(--acento) 36%, transparent); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .integrante { transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease; }
+    .integrante:hover { transform: translateY(-5px); }
+    .iniciales::after {
+        inset: 0; border-radius: 50%; text-align: right; padding-right: 3px;
+        background: transparent; transition: transform .7s ease;
+    }
+    .integrante:hover .iniciales::after { transform: rotate(100deg); }
+}

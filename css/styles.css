@@ -1,0 +1,200 @@
+/* ---------- 1. VARIABLES  ---------- */
+:root {
+  --espacio:   #060A18;   /* fondo principal, casi negro azulado */
+  --espacio-2: #0E1631;   /* paneles y tarjetas */
+  --estrella:  #FFC20E;   /* amarillo del logo del instituto */
+  --brillo:    #FFE08A;   /* amarillo claro para el resplandor */
+  --cable:     #7FA6FF;   /* azul tenue de los cables */
+  --texto:     #E8ECFF;   /* texto principal */
+  --apagado:   #8E9AC4;   /* texto secundario */
+  --borde:     rgba(127,166,255,.22);
+}
+
+/* ---------- 2. BASE Y FONDO ---------- */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }            /* el scroll baja suave al pulsar "Programa ↓" */
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--texto);
+  background: radial-gradient(ellipse at 50% 35%, #101B3F 0%, var(--espacio) 60%);
+  font-family: "Fredoka", system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+.fondo { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.astro {
+  position: absolute; left: var(--x); top: var(--y);
+  width: var(--t); height: var(--t);
+  border-radius: 50%; background: #fff;
+  animation-duration: var(--d);
+  animation-delay: var(--r);                 /* retraso negativo: cada una empieza en un punto distinto del ciclo */
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+.astro.calida { background: var(--brillo); } /* algunas son amarillentas, como la estrella del logo */
+.astro.titila { animation-name: titilar; animation-direction: alternate; }  /* aparece y desaparece */
+.astro.crece  { animation-name: crecer; }                                   /* se hace más grande y vuelve */
+.astro.deriva { animation-name: derivar; animation-direction: alternate; }  /* se desplaza despacito */
+@keyframes titilar { from { opacity: .15; } to { opacity: 1; } }
+@keyframes crecer  { 0%, 100% { transform: scale(1); opacity: .55; }
+                    50% { transform: scale(3); opacity: 1; box-shadow: 0 0 6px 1px rgba(255,255,255,.7); } }
+@keyframes derivar { from { transform: translate(0, 0); } to { transform: translate(46px, -34px); } }
+
+h1, h2, h3 { margin: 0; font-weight: 500; }
+
+/* Foco visible para quien navega con teclado */
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--estrella);
+  outline-offset: 3px;
+}
+
+/* ---------- 4. CONSTELACIÓN (estrella + secciones + cables) ---------- */
+.inicio {
+  min-height: 100svh;                       
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 1rem 1rem 3.5rem;
+  position: relative;
+}
+.escenario {
+  position: relative;                        
+  width: min(96vw, calc(100svh - 13rem), 860px);   
+  aspect-ratio: 1 / 1;                    
+}
+.cielo { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+/* La estrella: solo contorno amarillo (como el logo) con un resplandor flojo en reposo */
+.estrella {
+  fill: rgba(255,194,14,0);
+  stroke: var(--estrella);
+  stroke-width: 18; stroke-linejoin: round;
+  filter: drop-shadow(0 0 4px rgba(255,194,14,.35));
+  transition: fill .35s, filter .35s;
+}
+/* Al acercar el cursor a una sección, JS añade la clase "encendida" al escenario */
+.escenario.encendida .estrella {
+  fill: rgba(255,194,14,.2);
+  filter: drop-shadow(0 0 8px var(--estrella)) drop-shadow(0 0 26px rgba(255,194,14,.8));
+}
+
+.cables line { stroke: var(--cable); stroke-width: 1.2; vector-effect: non-scaling-stroke; opacity: .35; transition: opacity .3s, stroke .3s; }
+.cables .espiga { stroke-dasharray: 3 4; }  
+.cables .espiga.activo { stroke: var(--estrella); opacity: 1; stroke-dasharray: none; }
+.cables circle { fill: var(--brillo); }   
+
+.nodo {
+  position: absolute;
+  transform: translate(-50%, -50%) scale(1);
+  padding: .45rem .9rem;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background: rgba(14,22,49,.82);
+  color: var(--texto); text-decoration: none; white-space: nowrap;
+  font-size: clamp(.85rem, 1.2vw + .55rem, 1.35rem);
+  transition: transform .25s ease, box-shadow .25s, border-color .25s, color .25s;
+}
+.nodo.activo {                               /* sección más cercana al cursor: más grande y brillante */
+  transform: translate(-50%, -50%) scale(1.2);
+  color: #fff; border-color: var(--estrella);
+  box-shadow: 0 0 18px rgba(255,194,14,.55);
+}
+
+/* ---------- 5. TÍTULO DE LA PANTALLA DE INICIO ---------- */
+.titulo { margin-top: .5rem; text-align: center; }
+.titulo h1 { font-size: clamp(1.2rem, 2.6vw, 1.9rem); letter-spacing: .02em; }
+.titulo p  { margin: .2rem 0 0; color: var(--apagado); font-size: .9rem; }
+.bajar {
+  position: absolute; bottom: 1rem; left: 50%; transform: translateX(-50%);
+  color: var(--apagado); text-decoration: none; font-size: .85rem;
+  animation: latido 2.4s ease-in-out infinite;  
+}
+.bajar:hover { color: var(--estrella); }
+@keyframes latido { 50% { transform: translate(-50%, 5px); } }
+
+/* ---------- 5b. CONTADOR ---------- */
+.contador { display: flex; justify-content: center; gap: .6rem; margin-top: .9rem; }
+.contador[hidden], .contador-fin[hidden] { display: none; } 
+.caja {
+  min-width: 78px; padding: .55rem .5rem;
+  border: 1px solid var(--borde); border-radius: 14px;
+  background: rgba(14,22,49,.8);
+  text-align: center;
+}
+.caja strong { display: block; color: var(--estrella); font-size: 1.8rem; font-weight: 500; line-height: 1.1;
+               font-variant-numeric: tabular-nums; }   /* cifras de ancho fijo: la caja no "baila" al cambiar */
+.caja small { display: block; margin-top: .2rem; color: var(--apagado); font-size: .72rem; }
+.contador-fin { margin: .9rem 0 0; color: var(--estrella); font-size: 1.4rem; }
+
+/* ---------- 6. PROGRAMA: TICKER HORIZONTAL ---------- */
+.ticker::-webkit-scrollbar { display: none; }
+.programa { padding: 4rem 0 3rem; }
+.programa h2, .video h2 { text-align: center; font-size: clamp(1.5rem, 3vw, 2.2rem); margin-bottom: 1.8rem; padding: 0 1rem; }
+
+.ticker {
+  overflow: hidden; overflow: clip; touch-action: pan-y pinch-zoom; user-select: none;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.ticker-pista {
+  display: flex; gap: 1rem; width: max-content;   /* max-content = la pista mide lo que midan sus tarjetas */
+  margin: 0; padding: .5rem 0; list-style: none;
+
+}
+
+.evento {
+  width: 290px; flex: none;
+  padding: 1.2rem;
+  border: 1px solid var(--borde);
+  border-radius: 18px;
+  background: var(--espacio-2);
+}
+.evento time { color: var(--estrella); font-size: .95rem; font-weight: 600; }
+.evento h3 { margin: .5rem 0 .3rem; font-size: 1.15rem; }
+.evento p  { margin: 0; color: var(--apagado); font-size: .9rem; line-height: 1.5; }
+
+/* ---------- 7. VÍDEO ---------- */
+.video { padding: 2rem 1rem 4rem; }
+.video-marco {
+  max-width: 900px; margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--borde);
+  border-radius: 22px;
+  background: var(--espacio-2);
+  box-shadow: 0 0 60px rgba(127,166,255,.12);
+}
+.video-marco video { width: 100%; height: 100%; display: block; object-fit: contain; background: #080b14; }
+
+/* ---------- 8. PIE ---------- */
+.pie {
+  display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  padding: 1.2rem 1.5rem;
+  border-top: 1px solid var(--borde);
+  color: var(--apagado); font-size: .8rem;
+}
+
+/* ---------- 9. MÓVIL Y ACCESIBILIDAD ---------- */
+@media (max-width: 575.98px) {
+  .escenario { width: 96vw; }
+  .contador { gap: .35rem; }
+  .caja { min-width: 0; flex: 1; padding: .45rem .3rem; }
+  .caja strong { font-size: 1.35rem; }
+  .nodo { padding: .35rem .65rem; }
+  .pie { flex-direction: column; }
+  .evento { width: 240px; }
+}
+/* Si la persona tiene activado "reducir movimiento": programa estático y sin parpadeos */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .astro, .bajar, .luna-panel { animation: none; }
+  .ticker-pista {width:auto;flex-wrap:wrap;justify-content:center}
+  .ticker-pista [aria-hidden] { display: none; }
+}
+
+#galaxia{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.inicio .titulo{position:relative}@media(max-width:600px){.inicio{padding-top:5.5rem}}
+
+@keyframes programa-automatico { to { transform: translateX(var(--vuelta)); } }
+@media (prefers-reduced-motion:no-preference) {
+    .ticker-pista { animation: programa-automatico 10s linear infinite; }
+}

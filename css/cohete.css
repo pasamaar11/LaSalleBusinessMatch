@@ -1,0 +1,15 @@
+.luna-menu {--espacio-2:#101a35;z-index:150}
+.luna-panel .luna-enlace[aria-current=page] {box-shadow:inset 3px 0 #ffc20e;background:#1a2744}
+.luna-panel .luna-destacado {margin-top:.65rem}
+@media(any-pointer:fine){html,body,body * {cursor:url("../assets/cohete.svg") 6 4,auto!important}
+body input:not([type=radio]):not([type=submit]),body textarea {cursor:text!important}
+html.separacion,html.separacion body * {cursor:none!important}}
+.efecto-cohete {position:fixed;pointer-events:none;z-index:9999;display:block}
+.llama {width:6px;height:7px;border-radius:60%;background:#ffda69;box-shadow:0 0 5px #ff8c43;animation:arder .32s ease-out both}
+.capsula,.motor {width:32px;height:32px;background-size:contain}
+.capsula {background-image:url("../assets/capsula.svg");animation:desacoplar .45s ease-out both}
+.motor {background-image:url("../assets/motor.svg");animation:soltar .45s ease-out both}
+@keyframes arder {to{transform:translate(8px,11px) scale(.15);background:#ed4b20;opacity:0}}
+@keyframes desacoplar {to{transform:translate(-20px,-27px);opacity:0}}
+@keyframes soltar {to{transform:translate(15px,16px) rotate(23deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.luna-panel{animation:none}}

@@ -1,0 +1,286 @@
+/* ---------- PRESENTACION ---------- */
+.hero {
+    padding: 100px 0 70px;
+    text-align: center;
+    background: linear-gradient(120deg, rgba(16, 27, 63, 0.55), rgba(6, 10, 24, 0) 70%);
+}
+
+.boton-principal {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 13px 24px;
+    border-radius: 13px;
+    color: var(--tinta);
+    background: var(--estrella);
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 0 22px rgba(255, 194, 14, 0.28);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.boton-principal:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 30px rgba(255, 194, 14, 0.5);
+}
+
+
+/* ---------- CINTA DE PALABRAS (separador hecho con CSS) ---------- */
+.cinta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px 26px;
+    padding: 17px 20px;
+    border-block: 1px solid var(--borde);
+    background: var(--panel);
+}
+
+.cinta span {
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+}
+
+.cinta i {
+    width: 8px;
+    height: 8px;
+    background: var(--amarillo);
+    transform: rotate(45deg);
+}
+
+
+/* ---------- TARJETAS DE CONCURSO ---------- */
+.premio {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 27px 28px 25px;
+    border: 1px solid var(--borde);
+    border-top: 5px solid var(--azul);
+    border-radius: 22px;
+    background: var(--panel);
+    box-shadow: var(--sombra);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.premio:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.55), 0 0 24px rgba(127, 166, 255, 0.15);
+}
+
+.premio-lila {
+    border-top-color: var(--lila);
+}
+
+.premio-menta {
+    border-top-color: var(--menta);
+}
+
+.premio-amarillo {
+    border-top-color: var(--amarillo);
+}
+
+.premio-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.numero {
+    display: grid;
+    width: 54px;
+    height: 54px;
+    place-items: center;
+    border-radius: 16px;
+    color: var(--estrella);
+    background: rgba(127, 166, 255, 0.14);
+    font-family: "Fredoka", sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.etiqueta {
+    padding: 5px 13px;
+    border-radius: 50px;
+    color: #161B3A;
+    background: var(--lila);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.etiqueta-viral {
+    background: var(--amarillo);
+}
+
+.premio h3 {
+    margin-bottom: 8px;
+    font-size: 1.35rem;
+}
+
+.detalle {
+    display: block;
+    margin-bottom: 13px;
+    color: var(--apagado);
+    font-size: 0.83rem;
+}
+
+.premio p {
+    margin: 0 0 17px;
+    color: var(--suave);
+    line-height: 1.65;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: auto;
+    padding-bottom: 20px;
+}
+
+.chips span {
+    padding: 5px 10px;
+    border-radius: 50px;
+    background: rgba(127, 166, 255, 0.14);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.vote-button {
+    display: block;
+    width: 100%;
+    text-align: center;
+    text-decoration: none;
+    padding: 12px 16px;
+    border: 0;
+    border-radius: 12px;
+    color: var(--tinta);
+    background: var(--estrella);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.vote-button:hover {
+    background: var(--brillo);
+    transform: translateY(-2px);
+}
+
+
+/* ---------- SISTEMAS DE EVALUACION ---------- */
+.eval-card {
+    padding: 28px;
+    border: 1px solid var(--borde);
+    border-top: 5px solid var(--amarillo);
+    border-radius: 22px;
+    background: var(--panel);
+    box-shadow: var(--sombra);
+}
+
+.eval-jurado {
+    border-top-color: var(--lila);
+}
+
+.eval-card h3 {
+    margin-bottom: 14px;
+    font-size: 1.3rem;
+}
+
+.eval-card p {
+    color: var(--suave);
+    line-height: 1.65;
+}
+
+.barras {
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.barras li {
+    margin-bottom: 15px;
+}
+
+.barras span {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.barras i {
+    position: relative;
+    display: block;
+    height: 10px;
+    overflow: hidden;
+    border-radius: 50px;
+    background: rgba(127, 166, 255, 0.18);
+}
+
+.barras i::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--w);
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--azul), var(--lila));
+}
+
+
+/* ---------- ZONA DE VOTO DE CADA TARJETA ---------- */
+.voto-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.vote-select {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    outline: none;
+    color: var(--texto);
+    background: #0A1128;
+    color-scheme: dark;
+    font: inherit;
+}
+
+.vote-select:focus {
+    border-color: var(--azul);
+}
+
+.voto-hecho,
+.voto-nota {
+    margin: 0;
+    padding: 12px 16px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.voto-hecho {
+    border: 1px solid var(--estrella);
+    color: var(--estrella);
+    font-weight: 700;
+}
+
+.voto-nota {
+    border: 1px dashed var(--borde);
+    color: var(--apagado);
+}
+
+.sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}

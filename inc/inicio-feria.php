@@ -1,0 +1,2 @@
+<?php exit; __halt_compiler(); ?>
+{"usuarios":{"pruebas@gmail.com":{"id":"1","tipo":"visitante","nombre":"pruebas","password_hash":"$2y$10$aXL\/.7dxxag9LKHFZ4q2ROGhokYjmv5XAzxMEub6Cf5hX5S7vsWTO","creado":"2026-11-30 07:50:11"}},"stands":{"1":"A-02"},"concursos":[]}

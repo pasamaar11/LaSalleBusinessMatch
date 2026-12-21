@@ -1,0 +1,76 @@
+/* ---------- 3. LUNA Y DESPLEGABLE ---------- */
+.luna-menu { position: fixed; top: 1rem; left: 1rem; z-index: 50; }
+
+.luna-boton {
+  width: 52px; height: 52px;
+  display: grid; place-items: center;
+  border: 1px solid var(--borde);
+  border-radius: 50%;
+  background: var(--espacio-2);
+  cursor: pointer;
+  transition: box-shadow .25s, transform .25s;
+}
+.luna-boton svg { width: 28px; height: 28px; fill: #EAF0FF; }
+.luna-boton:hover,
+.luna-boton[aria-expanded="true"] {          
+  box-shadow: 0 0 22px rgba(190,210,255,.55);
+  transform: scale(1.06);
+}
+
+.luna-boton { position: relative; z-index: 2; }
+.luna-panel {
+  position: fixed; top: 0; left: 0;         
+  height: 100svh;                         
+  width: min(340px, 86vw);
+  z-index: 1;
+  display: flex; flex-direction: column;   
+  gap: .15rem;
+  padding: 5.5rem 1rem 1.5rem;         
+  overflow-y: auto;                     
+  border-right: 1px solid var(--borde);
+  background: rgba(8,13,32,.97);
+  box-shadow: 20px 0 50px rgba(0,0,0,.5);
+  animation: abrir .25s ease;             
+}
+.luna-panel[hidden] { display: none; }     
+@keyframes abrir { from { transform: translateX(-100%); } }
+
+.luna-titulo { margin: .8rem .6rem .2rem; color: var(--apagado); font-size: .8rem; }
+.luna-enlace {
+  display: flex; justify-content: space-between; align-items: center; gap: .6rem;
+  padding: .6rem .7rem;
+  border-radius: 10px;
+  color: var(--texto); text-decoration: none; font-size: .95rem;
+}
+.luna-enlace:hover { background: rgba(127,166,255,.14); }
+.luna-enlace small { color: var(--estrella); font-size: .7rem; }
+.luna-enlace[aria-disabled="true"] { opacity: .65; pointer-events: none; }  
+.luna-destacado { background: var(--estrella); color: #1A1400; font-weight: 600; }
+.luna-destacado:hover { background: var(--brillo); }
+
+
+.aviso-feria {position:fixed;top:1rem;left:50%;transform:translateX(-50%);z-index:140;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 9rem);border-radius:12px;padding:11px 15px;background:#253750;color:white;box-shadow:0 6px 24px #0006}
+.aviso-salida,.aviso-ok {background:#11613e;color:#fff;border:1px solid #72df9e}
+.aviso-error {background:#752b39}
+.aviso-feria button {font:inherit;font-size:1.35rem;color:inherit;background:transparent;border:0;padding:2px 6px}
+@media(max-width:560px){.aviso-feria {left:auto;right:.7rem;max-width:calc(100vw - 5.5rem);transform:none}}
+
+.tour-inicio, .guia-feria {
+    position: fixed; z-index: 45; background: #171b37; color: #f5f2ff;
+    border: 1px solid #857ab3; box-shadow: 0 8px 26px #05081866;
+}
+.tour-inicio {
+    left: 5rem; top: 1.4rem; border-radius: 2rem; padding: .5rem .85rem;
+    text-decoration: none; font-weight: 500;
+}
+.guia-feria {
+    right: 1rem; bottom: 1rem; width: min(22rem, calc(100% - 2rem)); padding: 1rem;
+    border-radius: 1.1rem; text-align: left;
+}
+.guia-feria small { color: #ffe189; }
+.guia-feria h2 { margin: .25rem 0; font-size: 1.25rem; }
+.guia-feria p { margin: .35rem 0 .85rem; line-height: 1.4; }
+.guia-feria div { display: flex; align-items: center; gap: .85rem; }
+.guia-feria a { color: inherit; }
+.guia-feria .tour-avanzar { padding: .5rem .85rem; border-radius: .65rem; background: #ffe189; color: #231a32; text-decoration: none; }
+body:has(.guia-feria) { padding-bottom: 12rem; }
